@@ -47,6 +47,8 @@ dialog strong{font-weight:600;color:#874b61}dialog .close{background:#fffdf6;bor
 @media(max-width:520px){dialog .row,dialog a{font-size:13px}dialog .tools{font-size:12px}}
 #routePicker{display:none}
 @media screen{
+ #story > small:first-child,#story > h1,#story > p,#story > .action{letter-spacing:1.2px!important}
+ #story > small:first-child,#panel .stop-label{text-transform:none}
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #story h1{font-size:32px}
  #story p{font-size:14px}
@@ -109,7 +111,7 @@ const route=[
  ],
  [
   "About me",
-  "A little about me",
+  "A Little About Me",
   "Curious by nature.",
   "Ever wondered how long someone could spend investigating a number that looks slightly off? Hi. That’s me.",
   "A bit more about me",
@@ -162,7 +164,7 @@ const route=[
  ],
  [
   "ShopEasy",
-  "Things I’ve built · ShopEasy",
+  "Things I’ve Built · ShopEasy",
   "Everyone’s browsing. Who’s buying?",
   "I followed shoppers from the first product view to the moment they decided whether it was worth their money.",
   "Take a look",
@@ -173,7 +175,7 @@ const route=[
  ],
  [
   "Marketing intelligence",
-  "Things I’ve built · Marketing intelligence",
+  "Things I’ve Built · Marketing Intelligence",
   "What happens after someone clicks an ad?",
   "I wanted to follow an ad click all the way to a closed deal without piecing together five spreadsheets every morning.",
   "See how it works",
@@ -185,7 +187,7 @@ const route=[
  ],
  [
   "Warehouse puzzle",
-  "A little pit stop",
+  "A Little Pit Stop",
   "Can I borrow your brain for a second?",
   "Yesterday you had 15,000 units in inventory. Today your dashboard shows 12,000. Everything ran successfully.",
   "What would you do?",
@@ -194,7 +196,7 @@ const route=[
  ],
  [
   "My toolkit",
-  "My toolkit",
+  "My Toolkit",
   "A few things I reach for.",
   "And yes, I still use spreadsheets.",
   "Open my toolkit",
@@ -204,7 +206,7 @@ const route=[
  ],
  [
   "The little café",
-  "The little café",
+  "The Little Café",
   "Things I’ve been thinking about.",
   "Occasionally, something at work makes me think, “Someone else has probably run into this too.” So I write about it.",
   "Read a note",
@@ -214,7 +216,7 @@ const route=[
  ],
  [
   "Contact",
-  "Milpitas, California · Open to work",
+  "Milpitas, California · Open to Work",
   "Oh, you’re still here!",
   "Thanks for riding along. If you have an opportunity, a question about my work or a particularly confusing dataset, my inbox is open.",
   "Write to me",
@@ -227,7 +229,7 @@ function go(i){target=Math.round(i);if(reduce||!window.worldReady){pos=target;sh
 function jump(i){go(target+wrap(i-wrap(target)+N/2)-N/2);panel.close()}
 function show(i){if(i===active)return;active=i;if(!window.worldReady)skyColors(daylight(i));let [name,label,title,sub,cta]=route[i];story.innerHTML='<small>'+label+'</small><h1 class="'+(title.length>20?'long':'')+'">'+title+'</h1><p>'+sub+'</p><button class="action" onclick="openStop('+i+')">'+cta+' <span>→</span></button>'+(i===0?'<small id="hint">'+(matchMedia('(pointer:coarse)').matches?'Swipe to explore':'Drag to explore')+'</small>':'');counter.textContent=String(i+1).padStart(2,'0')+' / '+N;routePicker.textContent=counter.textContent+' ⌄';[...stops.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
 function link(url,label){return '<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'}
-function openStop(i){if(i===0)return go(target+1);let r=route[i];info.innerHTML='<small>'+r[1]+'</small><h2>'+r[2]+'</h2>'+r.slice(5).map(x=>'<p>'+x+'</p>').join('');
+function openStop(i){if(i===0)return go(target+1);let r=route[i];info.innerHTML='<small class="stop-label">'+r[1]+'</small><h2>'+r[2]+'</h2>'+r.slice(5).map(x=>'<p>'+x+'</p>').join('');
 if(i===6)info.innerHTML+=link('https://saylibhangale.github.io/shopeasy-marketing-analytics-decision-intelligence/','Open the case study')+link(github+'/shopeasy-marketing-analytics-decision-intelligence','View source');
 if(i===7)info.innerHTML+=link('https://marketing-intelligence-soft-pearl.asd117999.chatgpt.site','Open the dashboard');
 if(i===8)info.innerHTML+='<button class="row" onclick="answer(0)">Yes, place the order →</button><button class="row" onclick="answer(1)">Hmm… something feels off →</button><p id="result" role="status"></p>';
