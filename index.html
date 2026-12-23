@@ -10,7 +10,7 @@ body:before{background:linear-gradient(#c5b4ed,#ffbaae 37%,#ffe8ba 53%,#e9a590);
 body:after{background:linear-gradient(#202346,#565991 37%,#c7a1ca 53%,#37335c);opacity:var(--pm,0)}
 body.night{background:linear-gradient(#a8dafa,#e8f6ff 36%,#fff2d9 53%,#adc8b9)}
 body{transition:color 1.2s ease}body>*{z-index:1}
-*,*::before,*::after{letter-spacing:1.3px!important}
+*,*::before,*::after{letter-spacing:0px!important}
 .brand{font-size:16px;line-height:1.14;font-weight:600}
 h1,h1.long{font-size:clamp(31px,min(5.2vw,7.2vh),76px);font-weight:600;line-height:1.12}
 h1.long{font-size:clamp(26px,min(3.9vw,5.1vh),54px)}
@@ -57,9 +57,9 @@ dialog strong{font-weight:600;color:#874b61}dialog .close{background:#fffdf6;bor
  button,a{touch-action:manipulation}
 }
 @media screen and (max-width:720px),screen and (pointer:coarse) and (max-height:540px){
- #story h1{font-size:18px}
+ #story h1{font-size:20px}
  #story p{font-size:12px}
- #panel p,#panel p .tools{font-size:9px;line-height:1.85}
+ #panel p,#panel p .tools{font-size:10px;line-height:1.85}
  #stops,#counter{display:none}
  #routePicker{display:grid;width:auto;min-width:112px;font-size:12px;padding:0 12px}
  nav{height:48px;padding:0 4px}
@@ -389,7 +389,7 @@ function sign(p,text,y,z,w){
  const g=cv.getContext('2d'),tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
  function paint(){
   g.fillStyle='#fffaed';g.beginPath();g.roundRect(0,0,512,104,20);g.fill()
-  g.fillStyle='#29233d';g.textAlign='center';g.letterSpacing='1.3px'
+  g.fillStyle='#29233d';g.textAlign='center';g.letterSpacing='0px'
   g.font=storefrontFont+', "Baskerville", Georgia, serif'
   const m=g.measureText(text)
   g.fillText(text,256,52+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2,465)
